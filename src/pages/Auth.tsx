@@ -17,6 +17,7 @@ const Auth = () => {
   const { signIn, signUp, user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+  const { setRole } = useRole();
 
   useEffect(() => {
     if (user) {
