@@ -16,6 +16,11 @@ import Ideas from "./pages/Ideas";
 import Assistant from "./pages/Assistant";
 import Leaderboard from "./pages/Leaderboard";
 import Store from "./pages/Store";
+import LiveTracking from "./pages/LiveTracking";
+import Notifications from "./pages/Notifications";
+import Receipts from "./pages/Receipts";
+import Chat from "./pages/Chat";
+import RoutesPage from "./pages/Routes";
 
 const queryClient = new QueryClient();
 
@@ -37,6 +42,11 @@ const App = () => (
             <Route path="/assistant" element={<Layout><Assistant /></Layout>} />
             <Route path="/leaderboard" element={<Layout><Leaderboard /></Layout>} />
             <Route path="/store" element={<Layout><Store /></Layout>} />
+            <Route path="/live" element={<Layout><LiveTracking /></Layout>} />
+            <Route path="/notifications" element={<Layout><Notifications /></Layout>} />
+            <Route path="/receipts" element={<Layout><Receipts /></Layout>} />
+            <Route path="/chat" element={<Layout><Chat /></Layout>} />
+            <Route path="/routes" element={<Layout><RoutesPage /></Layout>} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<Layout><NotFound /></Layout>} />
           </Routes>
