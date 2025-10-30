@@ -45,6 +45,10 @@ const Auth = () => {
             title: 'Welcome Back!',
             description: 'Successfully signed in to EcoSmart Cycle.',
           });
+          setRole(role);
+          if (role === 'admin') navigate('/admin');
+          else if (role === 'collector') navigate('/collector');
+          else navigate('/');
         }
       } else {
         if (!fullName.trim()) {
