@@ -12,6 +12,10 @@ import Dashboard from "./pages/Dashboard";
 import Bookings from "./pages/Bookings";
 import NotFound from "./pages/NotFound";
 import GeoMatching from "./pages/GeoMatching";
+import Ideas from "./pages/Ideas";
+import Assistant from "./pages/Assistant";
+import Leaderboard from "./pages/Leaderboard";
+import Store from "./pages/Store";
 
 const queryClient = new QueryClient();
 
