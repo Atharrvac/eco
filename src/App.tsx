@@ -21,6 +21,7 @@ import Notifications from "./pages/Notifications";
 import Receipts from "./pages/Receipts";
 import Chat from "./pages/Chat";
 import RoutesPage from "./pages/Routes";
+import { RoleProvider } from "@/contexts/RoleContext";
 
 const queryClient = new QueryClient();
 
@@ -28,9 +29,10 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <AuthProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
+        <RoleProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
           <Routes>
             <Route path="/auth" element={<Auth />} />
             <Route path="/" element={<Layout><Index /></Layout>} />
@@ -51,6 +53,7 @@ const App = () => (
             <Route path="*" element={<Layout><NotFound /></Layout>} />
           </Routes>
         </BrowserRouter>
+        </RoleProvider>
       </AuthProvider>
     </TooltipProvider>
   </QueryClientProvider>
