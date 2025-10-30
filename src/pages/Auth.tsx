@@ -108,6 +108,20 @@ const Auth = () => {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="role" className="flex items-center gap-2">
+              Role
+            </Label>
+            <Select value={role} onValueChange={(v) => setRoleState(v as any)}>
+              <SelectTrigger id="role"><SelectValue placeholder="Select role" /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="user">User</SelectItem>
+                <SelectItem value="collector">Collector</SelectItem>
+                <SelectItem value="admin">Admin</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
           {!isLogin && (
             <div className="space-y-2">
               <Label htmlFor="fullName" className="flex items-center gap-2">
