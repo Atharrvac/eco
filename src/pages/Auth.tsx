@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
 import { Leaf, Mail, Lock, User } from 'lucide-react';
+import { useRole } from '@/contexts/RoleContext';
 
 const Auth = () => {
   const [isLogin, setIsLogin] = useState(true);
