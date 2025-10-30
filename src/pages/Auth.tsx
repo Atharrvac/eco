@@ -4,19 +4,23 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
 import { Leaf, Mail, Lock, User } from 'lucide-react';
+import { useRole } from '@/contexts/RoleContext';
 
 const Auth = () => {
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [fullName, setFullName] = useState('');
+  const [role, setRoleState] = useState<'user' | 'collector' | 'admin'>('user');
   const [loading, setLoading] = useState(false);
   const { signIn, signUp, user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+  const { setRole } = useRole();
 
   useEffect(() => {
     if (user) {
@@ -42,6 +46,10 @@ const Auth = () => {
             title: 'Welcome Back!',
             description: 'Successfully signed in to EcoSmart Cycle.',
           });
+          setRole(role);
+          if (role === 'admin') navigate('/admin');
+          else if (role === 'collector') navigate('/collector');
+          else navigate('/');
         }
       } else {
         if (!fullName.trim()) {
@@ -65,6 +73,10 @@ const Auth = () => {
             title: 'Account Created!',
             description: 'Welcome to EcoSmart Cycle! You can now start recycling.',
           });
+          setRole(role);
+          if (role === 'admin') navigate('/admin');
+          else if (role === 'collector') navigate('/collector');
+          else navigate('/');
         }
       }
     } catch (error) {
@@ -96,6 +108,20 @@ const Auth = () => {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="role" className="flex items-center gap-2">
+              Role
+            </Label>
+            <Select value={role} onValueChange={(v) => setRoleState(v as any)}>
+              <SelectTrigger id="role"><SelectValue placeholder="Select role" /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="user">User</SelectItem>
+                <SelectItem value="collector">Collector</SelectItem>
+                <SelectItem value="admin">Admin</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
           {!isLogin && (
             <div className="space-y-2">
               <Label htmlFor="fullName" className="flex items-center gap-2">
