@@ -33,6 +33,10 @@ const App = () => (
             <Route path="/dashboard" element={<Layout><Dashboard /></Layout>} />
             <Route path="/bookings" element={<Layout><Bookings /></Layout>} />
             <Route path="/geo" element={<Layout><GeoMatching /></Layout>} />
+            <Route path="/ideas" element={<Layout><Ideas /></Layout>} />
+            <Route path="/assistant" element={<Layout><Assistant /></Layout>} />
+            <Route path="/leaderboard" element={<Layout><Leaderboard /></Layout>} />
+            <Route path="/store" element={<Layout><Store /></Layout>} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<Layout><NotFound /></Layout>} />
           </Routes>
