@@ -72,6 +72,10 @@ const Auth = () => {
             title: 'Account Created!',
             description: 'Welcome to EcoSmart Cycle! You can now start recycling.',
           });
+          setRole(role);
+          if (role === 'admin') navigate('/admin');
+          else if (role === 'collector') navigate('/collector');
+          else navigate('/');
         }
       }
     } catch (error) {
