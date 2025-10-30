@@ -16,6 +16,7 @@ import {
   MapPin,
   TrendingUp,
   User,
+  Users,
   Settings,
   LogOut,
   Menu,
